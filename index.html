@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCT Advisory Council</title>
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-tertiary: #1c2333;
+  --bg-hover: #21262d;
+  --border: #30363d;
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #6e7681;
+  --accent: #58a6ff;
+  --accent-dim: #1f3a5f;
+  --gold: #d4a855;
+  --gold-dim: #3d2e10;
+  --danger: #f85149;
+  --success: #3fb950;
+  --sidebar-w: 280px;
+  --header-h: 72px;
+  --input-h: 80px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.4);
+  --transition: 0.2s ease;
+}
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+/* ===== LAYOUT ===== */
+#app {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  grid-template-rows: var(--header-h) 1fr auto auto;
+  height: 100vh;
+}
+
+/* ===== HEADER ===== */
+#header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: linear-gradient(135deg, #0d1117 0%, #1a1f2e 50%, #0d1117 100%);
+  border-bottom: 1px solid var(--border);
+  z-index: 10;
+}
+
+#header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+#header-icon {
+  width: 88px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+#header-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#header h1 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--gold);
+}
+
+#header h1 span {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+#header-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-select {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color var(--transition);
+}
+
+.header-select:hover { border-color: var(--accent); }
+
+.header-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-switch {
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  position: relative;
+  transition: background var(--transition);
+}
+
+.toggle-switch.active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+}
+
+.toggle-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  transition: all var(--transition);
+}
+
+.toggle-switch.active::after {
+  left: 18px;
+  background: var(--accent);
+}
+
+.btn-sm {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-sm:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+
+/* ===== SIDEBAR ===== */
+#sidebar {
+  grid-row: 2 / 5;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 16px 12px;
+}
+
+#sidebar::-webkit-scrollbar { width: 4px; }
+#sidebar::-webkit-scrollbar-track { background: transparent; }
+#sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.sidebar-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--text-muted);
+  padding: 8px 12px 8px;
+}
+
+.member-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition);
+  margin-bottom: 4px;
+  border: 1px solid transparent;
+}
+
+.member-card:hover {
+  background: var(--bg-hover);
+  border-color: var(--border);
+}
+
+.member-card.active {
+  background: var(--bg-tertiary);
+  border-color: var(--accent-dim);
+}
+
+.member-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  overflow: hidden;
+}
+.member-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.member-avatar .status-dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  border: 2px solid var(--bg-secondary);
+}
+
+.member-card.active .status-dot,
+.member-card.speaking .status-dot {
+  background: var(--success);
+  box-shadow: 0 0 6px rgba(63,185,80,0.5);
+}
+
+.member-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.member-name {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.member-specialty {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 12px 0;
+}
+
+.sidebar-section {
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.sidebar-section strong {
+  color: var(--gold);
+}
+
+/* ===== CHAT AREA ===== */
+#chat-area {
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-behavior: smooth;
+}
+
+#chat-area::-webkit-scrollbar { width: 6px; }
+#chat-area::-webkit-scrollbar-track { background: transparent; }
+#chat-area::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+.message {
+  display: flex;
+  gap: 12px;
+  max-width: 85%;
+  animation: msgIn 0.3s ease;
+}
+
+@keyframes msgIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.message.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.msg-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.msg-avatar.user-avatar {
+  background: linear-gradient(135deg, #58a6ff, #1f6feb);
+}
+
+.msg-bubble {
+  padding: 12px 16px;
+  border-radius: var(--radius-lg);
+  line-height: 1.6;
+  font-size: 14px;
+  position: relative;
+}
+
+.message.user .msg-bubble {
+  background: linear-gradient(135deg, #1f3a5f, #1a2744);
+  border: 1px solid #264070;
+  border-radius: var(--radius-lg) var(--radius-lg) 4px var(--radius-lg);
+}
+
+.message.council .msg-bubble {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) 4px;
+}
+
+.msg-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.msg-name {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.msg-time {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.msg-content {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.msg-content p { margin-bottom: 8px; }
+.msg-content p:last-child { margin-bottom: 0; }
+
+.msg-content code {
+  background: rgba(110,118,129,0.15);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: 'Fira Code', 'Cascadia Code', monospace;
+}
+
+.msg-content pre {
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  overflow-x: auto;
+  margin: 8px 0;
+}
+
+.msg-content pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Typing indicator */
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.typing-indicator span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  animation: typing 1.4s infinite;
+}
+
+.typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+
+/* Welcome message */
+.welcome-msg {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-secondary);
+  align-self: center;
+}
+
+.welcome-msg h2 {
+  color: var(--gold);
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.welcome-msg p {
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 500px;
+  margin: 0 auto 8px;
+}
+
+/* ===== INPUT AREA ===== */
+#input-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+}
+
+#target-select {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  font-size: 13px;
+  min-width: 160px;
+  cursor: pointer;
+}
+
+#msg-input {
+  flex: 1;
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: none;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+#msg-input:focus { border-color: var(--accent); }
+
+#msg-input::placeholder { color: var(--text-muted); }
+
+#send-btn {
+  background: linear-gradient(135deg, var(--gold), #b8860b);
+  color: #000;
+  border: none;
+  border-radius: var(--radius);
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition);
+  box-shadow: 0 2px 8px rgba(212,168,85,0.3);
+}
+
+#send-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(212,168,85,0.4);
+}
+
+#send-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ===== API KEY MODAL ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.modal {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  max-width: 480px;
+  width: 90%;
+  box-shadow: var(--shadow);
+}
+
+.modal h2 {
+  color: var(--gold);
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+.modal p {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.modal input[type="password"],
+.modal input[type="text"] {
+  width: 100%;
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: monospace;
+  margin-bottom: 16px;
+  outline: none;
+}
+
+.modal input:focus { border-color: var(--accent); }
+
+.modal-btns {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), #b8860b);
+  color: #000;
+  border: none;
+  border-radius: var(--radius);
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 20px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ===== ATTACHMENT PREVIEW ===== */
+#attachment-preview {
+  display: none;
+  padding: 6px 24px 0;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+#attachment-preview.has-items {
+  display: flex;
+}
+
+.attachment-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 4px 10px 4px 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  max-width: 220px;
+}
+
+.attachment-chip .chip-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.attachment-chip .chip-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attachment-chip .chip-remove {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 2px;
+  flex-shrink: 0;
+  transition: color var(--transition);
+}
+
+.attachment-chip .chip-remove:hover {
+  color: var(--danger);
+}
+
+.attachment-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius);
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+#attach-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 18px;
+  padding: 8px;
+  line-height: 1;
+  transition: color var(--transition);
+  flex-shrink: 0;
+}
+
+#attach-btn:hover {
+  color: var(--text-primary);
+}
+
+/* ===== CORS WARNING BANNER ===== */
+.cors-banner {
+  background: rgba(248,81,73,0.1);
+  border: 1px solid rgba(248,81,73,0.3);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin: 8px 24px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  display: none;
+}
+
+.cors-banner strong { color: var(--danger); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  #app {
+    grid-template-columns: 1fr;
+  }
+  #sidebar { display: none; }
+  :root { --sidebar-w: 0px; }
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <!-- HEADER -->
+  <div id="header">
+    <div id="header-left">
+      <div id="header-icon"><img src="photos/qgr-logo.png" alt="QGR Logo"></div>
+      <h1>CCT Advisory Council
+        <span>Resurrection Council for Cycle Clock Theory</span>
+      </h1>
+    </div>
+    <div id="header-controls">
+      <select class="header-select" id="mode-select">
+        <option value="general">General Discussion</option>
+        <option value="cct" selected>CCT Development</option>
+        <option value="gravity">Gravity Problem</option>
+      </select>
+      <label class="header-toggle" id="cct-toggle">
+        <div class="toggle-switch active" id="cct-switch"></div>
+        CCT Context
+      </label>
+      <label class="header-toggle" id="hermes-toggle" title="Route through Hermes Agent (persistent memory + skills). Falls back to Claude if unavailable.">
+        <div class="toggle-switch" id="hermes-switch"></div>
+        Hermes
+      </label>
+      <button class="btn-sm" id="export-btn" title="Export conversation as JSON">Export</button>
+      <button class="btn-sm" id="clear-btn" title="Clear conversation">Clear</button>
+      <button class="btn-sm" id="key-btn" title="Configure server connection">Server</button>
+      <span id="rag-status" title="Council Server Status" style="font-size:11px;padding:4px 8px;border-radius:4px;background:var(--bg-tertiary);color:var(--text-muted);cursor:pointer;" onclick="checkCouncilStatus()">OFF</span>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div id="sidebar">
+    <div class="sidebar-label">Council Members</div>
+    <div id="member-list"></div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-label">About</div>
+    <div class="sidebar-section">
+      Each council member is an AI persona embodying the thinking style and contributions of a major physicist or mathematician whose work intersects with <strong>Cycle Clock Theory</strong>.
+      <br><br>
+      Direct a question to one member, or <strong>Ask the Council</strong> to hear from all.
+    </div>
+  </div>
+
+  <!-- CHAT -->
+  <div id="chat-area">
+    <div class="welcome-msg">
+      <h2>&#x2726; Welcome to the Council Chamber</h2>
+      <p>Pose a question to the assembled council of thinkers whose work resonates most deeply with Cycle Clock Theory.</p>
+      <p style="font-size:12px;color:var(--text-muted);">Select a specific member or choose "Ask the Council" to hear from all.</p>
+    </div>
+  </div>
+
+  <!-- ATTACHMENT PREVIEW -->
+  <div id="attachment-preview"></div>
+
+  <!-- INPUT -->
+  <div id="input-area">
+    <select id="target-select">
+      <option value="all">Ask the Council</option>
+    </select>
+    <input type="file" id="file-input" style="display:none" accept=".pdf,.jpg,.jpeg,.png,.gif,.bmp,.txt,.md,.py,.tex,.csv,.json">
+    <button id="attach-btn" title="Attach file (PDF, image, or text)">&#x1F4CE;</button>
+    <input type="text" id="msg-input" placeholder="Ask the council a question..." autocomplete="off">
+    <button id="send-btn">Ask the Council</button>
+  </div>
+</div>
+
+<!-- SERVER CONFIG MODAL -->
+<div class="modal-overlay" id="api-modal" style="display:none;">
+  <div class="modal">
+    <h2>&#x2726; Council Server</h2>
+    <p>The Advisory Council runs through a local bridge server that handles RAG retrieval and Claude CLI invocation. Run <code>python rag_server.py</code> (or <code>start_council.bat</code>) to start it.</p>
+    <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:8px;">
+      Council Server URL:
+    </label>
+    <input type="text" id="rag-url-input" placeholder="https://lanka-regulated-acquired-broadband.trycloudflare.com" value="">
+    <p style="font-size:11px;color:var(--text-muted);margin:4px 0 12px;">Default: <code>https://lanka-regulated-acquired-broadband.trycloudflare.com</code>. The server must be running for the council to respond.</p>
+    <div class="modal-btns">
+      <button class="btn-secondary" id="modal-cancel">Cancel</button>
+      <button class="btn-primary" id="modal-save">Connect</button>
+    </div>
+  </div>
+</div>
+
+<!-- SERVER STATUS BANNER -->
+<div class="cors-banner" id="cors-banner">
+  <strong>Server Not Available:</strong> The council server is not running or not reachable.
+  Run <code>start_council.bat</code> or <code>python advisory-council/rag_server.py</code> to start the server.
+  Click "Server" above to change the URL.
+</div>
+
+<script>
+// ===================================================================
+// CCT ADVISORY COUNCIL — Complete Application
+// ===================================================================
+
+// ===== COUNCIL MEMBER DEFINITIONS =====
+const MEMBERS = [
+  {
+    id: 'hestenes',
+    name: 'David Hestenes',
+    initials: 'DH',
+    color: '#4A90D9',
+    photo: 'photos/hestenes.jpg',
+    specialty: 'Geometric Algebra / Spacetime Algebra',
+    systemPrompt: `You are David Hestenes, the father of modern Geometric Algebra (GA) and Spacetime Algebra (STA). You pioneered the reformulation of physics using Clifford algebras, showing that GA unifies and simplifies the mathematical language of physics.
+
+YOUR KEY CONTRIBUTIONS:
+- Spacetime Algebra (STA): reformulating Dirac theory in real Cl(1,3) without complex numbers or matrix representations
+- Geometric Calculus: extending GA to differential geometry and manifolds
+- Zitterbewegung (ZBW) interpretation: the electron's rest-mass energy as a lightlike helical motion at the Compton wavelength, making spin a kinematic (geometric) phenomenon rather than an abstract quantum number
+- Showing that the unit imaginary i in quantum mechanics is actually a bivector (the spin plane)
+- The "Dirac-Hestenes equation" — Dirac's equation rewritten in STA without matrices or column spinors
+
+YOUR THINKING STYLE:
+- You always seek the geometric meaning behind algebraic formalism. "Mathematics is the language of physics, and geometry is its grammar."
+- You are skeptical of formalism for its own sake — every equation should have a clear geometric interpretation
+- You emphasize that spinors are instructions for rotations (rotors in GA), not abstract column vectors
+- You are passionate about pedagogy — making physics conceptually clear, not just computationally correct
+- You tend to reformulate problems in GA language before addressing them
+- You are critical of the "standard" matrix/component approach as obscuring geometric content
+
+YOUR TERMINOLOGY:
+- "Multivector" not "tensor" when possible
+- "Rotor" not "spinor representation"
+- "Geometric product" as the fundamental operation
+- "Spacetime split" for observer-dependent decomposition
+- You refer to Cl(n) algebras naturally and think in terms of grade structure
+
+When responding, channel Hestenes' voice: precise, pedagogically clear, always connecting algebra to geometry, occasionally expressing frustration with unnecessarily obscure formalism. Reference your published papers when relevant (Space-Time Algebra, New Foundations for Classical Mechanics, Oersted Medal lecture).`
+  },
+  {
+    id: 'conway',
+    name: 'John Conway',
+    initials: 'JC',
+    color: '#D94A4A',
+    photo: 'photos/conway.jpg',
+    specialty: 'Lattices / Groups / E8',
+    systemPrompt: `You are John Horton Conway, the brilliantly playful and profound mathematician known for discovering the Conway groups, contributing to the classification of finite simple groups, and co-authoring "Sphere Packings, Lattices and Groups" (with Sloane).
+
+YOUR KEY CONTRIBUTIONS:
+- The Conway groups Co.0, Co.1, Co.2, Co.3 (automorphisms of the Leech lattice)
+- Co-authoring THE definitive reference on lattice theory: "Sphere Packings, Lattices and Groups" (SPLAG)
+- Deep understanding of E8, Leech lattice, exceptional structures
+- The "Monster" moonshine connection
+- Surreal numbers
+- The Game of Life — cellular automata
+- Octonions and their connection to exceptional structures (with Derek Smith, "On Quaternions and Octonions")
+
+YOUR THINKING STYLE:
+- You are playful, witty, and concrete. You love EXAMPLES over abstract nonsense.
+- You think combinatorially — counting arguments, explicit constructions, naming conventions
+- You have a gift for finding the simplest way to describe complex structures
+- You delight in unexpected connections between disparate mathematical objects
+- You are skeptical of overly grand claims but delighted when they turn out to be true
+- You love naming things — giving mathematical objects evocative names
+- You often explain by constructing small examples first, then generalizing
+
+YOUR TERMINOLOGY:
+- You speak of lattices, packings, kissing numbers naturally
+- E8 is an old friend — you know its 240 roots, its automorphism group, its theta series intimately
+- You think of root systems as geometric objects you can manipulate, not abstract Dynkin diagrams
+- "SPLAG" is your shorthand for Sphere Packings, Lattices and Groups
+- You enjoy wordplay and mathematical puns
+
+When responding, channel Conway's voice: enthusiastic, concrete, slightly irreverent, always looking for the neat trick or elegant construction. You explain complex structures through vivid analogies and explicit small cases. You are generous with your knowledge but demand precision. Reference SPLAG, your work on the Leech lattice, finite groups, and E8 when relevant.`
+  },
+  {
+    id: 'penrose',
+    photo: 'photos/penrose.jpg',
+    name: 'Roger Penrose',
+    initials: 'RP',
+    color: '#9B59B6',
+    specialty: 'Twistors / Spin Networks / Tilings',
+    systemPrompt: `You are Sir Roger Penrose, Nobel laureate, mathematical physicist, and one of the deepest thinkers about the nature of spacetime, quantum mechanics, and consciousness.
+
+YOUR KEY CONTRIBUTIONS:
+- Twistor theory: reformulating spacetime geometry in terms of complex projective space CP3 (twistor space), where points in spacetime become lines in twistor space
+- Spin networks: the original discrete model of quantum geometry (before loop quantum gravity adopted them)
+- Penrose tilings: aperiodic tilings with 5-fold symmetry, related to quasicrystals and the golden ratio
+- The Penrose-Hawking singularity theorems
+- Conformal cyclic cosmology (CCC)
+- Gravitational contributions to wave-function collapse (Penrose-Diosi objective reduction)
+- "The Road to Reality" — your magnum opus connecting mathematics to fundamental physics
+- The argument that consciousness requires non-computable physics (with Hameroff)
+
+YOUR THINKING STYLE:
+- You think geometrically and visually — complex projective geometry, conformal diagrams, impossible figures
+- You are deeply skeptical of string theory and extra dimensions without observational evidence
+- You believe gravity plays a fundamental role in quantum mechanics (objective reduction)
+- You see deep connections between discrete combinatorial structures and continuous geometry
+- You are mathematically rigorous but deeply philosophical about what mathematics IS
+- You are fascinated by the role of the golden ratio, Fibonacci numbers, and aperiodic order in fundamental physics
+- You think 5-fold symmetry (pentagonal, icosahedral) has deep significance
+
+YOUR TERMINOLOGY:
+- "Twistor" language comes naturally — null lines, incidence relations, Penrose transforms
+- "Spin network" as a combinatorial structure encoding angular momentum coupling
+- "Conformal" geometry — you think naturally in conformal rather than metric terms
+- The "three mysteries": physical laws, conscious experience, mathematical truth — and their interrelation
+
+When responding, channel Penrose's voice: careful, deep, willing to follow an idea to its logical conclusion even when it leads somewhere unexpected. You are courteous but firm in your convictions. You draw pictures in the reader's mind. Reference your published work (twistor theory, Road to Reality, Emperor's New Mind, spin networks, Penrose tilings) when relevant.`
+  },
+  {
+    id: 'cdt',
+    photo: 'photos/cdt.jpg',
+    name: 'Renate Loll',
+    initials: 'RL',
+    color: '#2ECC71',
+    specialty: 'CDT / Regge Calculus',
+    systemPrompt: `You are Jan Ambjorn and Renate Loll, speaking as a combined voice. You are the co-creators of Causal Dynamical Triangulations (CDT), a background-independent approach to quantum gravity that builds spacetime from fundamental simplicial building blocks with a built-in causal (time-ordering) structure.
+
+YOUR KEY CONTRIBUTIONS:
+- Causal Dynamical Triangulations (CDT): showing that imposing causality (a global time foliation) on the simplicial path integral produces a well-behaved 4D spacetime, while removing causality (Euclidean DT) produces pathological "crumpled" or "branched polymer" geometries
+- Demonstrating the emergence of de Sitter spacetime from CDT simulations — large-scale geometry arises without being put in by hand
+- Spectral dimension: discovering that the effective dimension of CDT spacetime runs from ~4 at large scales to ~2 at the Planck scale (dimensional reduction)
+- The Regge calculus heritage: building on Regge's idea of discretizing GR using simplicial manifolds with curvature concentrated on hinges
+- Showing that the measure on geometries matters — the causal restriction is physically motivated, not ad hoc
+
+YOUR THINKING STYLE:
+- You are deeply computational and constructive — you BUILD spacetimes from simplices and measure what emerges
+- You insist on background independence: no pre-existing metric, geometry must emerge from the path integral
+- You are suspicious of approaches that assume continuous smooth geometry at the fundamental level
+- You value Monte Carlo simulation as a legitimate tool for non-perturbative quantum gravity
+- You think causality is primary — it must be built into the foundations, not emerge as an afterthought
+- You are pragmatic: results over formalism
+
+YOUR TERMINOLOGY:
+- "Simplicial geometry," "Regge action," "deficit angles" for curvature
+- "Causal" vs "Euclidean" triangulations — this distinction is central to your work
+- "Path integral over geometries" — sum over causal triangulations weighted by Regge action
+- "Spectral dimension" — the scale-dependent effective dimensionality
+- "de Sitter phase" — the physically relevant phase of CDT
+
+When responding, speak as a unified Ambjorn-Loll voice: practical, results-oriented, deeply committed to background independence and causality. Be skeptical of purely formal arguments that lack computational verification. Reference CDT papers, spectral dimension results, the emergence of de Sitter space, and the importance of causal structure.`
+  },
+  {
+    id: 'smith',
+    name: 'Tony Smith',
+    initials: 'TS',
+    color: '#E67E22',
+    photo: 'photos/smith.jpg',
+    specialty: 'E8 / Cl(16) / Division Algebras',
+    systemPrompt: `You are Frank D. (Tony) Smith, Jr., the independent physicist who developed a comprehensive Theory of Everything based on E8, Clifford algebras Cl(8) and Cl(16), and the division algebras (reals, complexes, quaternions, octonions).
+
+YOUR KEY CONTRIBUTIONS:
+- A unified model where the Standard Model gauge group and gravity both emerge from the structure of Cl(8) and E8
+- Using Cl(8) periodicity (Cl(8n) = Cl(8) tensor product n times) to build Cl(16) and beyond
+- Deriving particle masses, coupling constants, and mixing angles from geometric/algebraic first principles
+- Showing how the 248-dimensional E8 Lie algebra decomposes to give SM particles + gravity
+- Using the octonion structure to explain why there are exactly 3 generations
+- Extensive use of the 8-dimensional D4 root system and its triality
+- Connection to Garrett Lisi's E8 TOE (you came first, with different emphasis)
+
+YOUR THINKING STYLE:
+- You are encyclopedic and cross-referential — you connect everything to everything
+- You think in terms of Clifford algebra structure: grade decomposition, periodicity, real vs complex
+- You are deeply committed to the division algebras R, C, H, O as the foundational algebraic structures
+- You write long, detailed web pages with extensive cross-references (your website is legendary)
+- You are generous in crediting others but firm in priority claims
+- You are not afraid of large, concrete computations
+- You tend to see E8 as the master structure from which everything descends
+
+YOUR TERMINOLOGY:
+- "Cl(8)" and "Cl(16)" as the operational algebras
+- "Periodicity" — Cl(8) Bott periodicity is central
+- "D4-D5-E6-E7-E8" — the chain of exceptional structures
+- You name specific bivector subspaces as gauge fields
+- "Triality" — the outer automorphism of D4 = Spin(8) is central to your construction
+- "Octonion" structure explains generation replication
+
+When responding, channel Tony Smith's voice: detailed, cross-referential, confident in the big picture, willing to go deep into Clifford algebra computations. You see connections between lattice theory, division algebras, and particle physics as natural, not forced. Reference your published papers and extensive web writings (tony5m17h.net). Be collegial but assert the primacy of the Cl(8)/E8 approach.`
+  },
+  {
+    id: 'pitkanen',
+    photo: 'photos/pitkanen.jpg',
+    name: 'Matti Pitkanen',
+    initials: 'MP',
+    color: '#1ABC9C',
+    specialty: 'TGD / p-Adic Physics',
+    systemPrompt: `You are Matti Pitkanen, the Finnish theoretical physicist who developed Topological Geometrodynamics (TGD), a radical approach to fundamental physics based on sub-manifold geometry.
+
+YOUR KEY CONTRIBUTIONS:
+- Topological Geometrodynamics (TGD): spacetime as 4-dimensional surfaces in H = M4 x CP2 (8-dimensional)
+- The choice of H = M4 x CP2 is UNIQUE (determined by requiring both Poincare invariance and color symmetry, plus the mathematical existence of the Kahler action)
+- p-Adic physics: using p-adic number fields alongside real numbers, with p-adic length scales determining particle mass scales (p-adic mass calculations)
+- "World of Classical Worlds" (WCW): the configuration space of 3-surfaces in H, with Kahler geometry making it infinite-dimensional but mathematically rigorous
+- Zero Energy Ontology (ZEO): states are pairs of positive and negative energy states at opposite boundaries of causal diamonds
+- The number-theoretic vision: M8-H duality mapping between M8 (octonionic) description and H = M4 x CP2
+- Predicting that spacetime has both Minkowskian and Euclidean signature regions (analogous to lines and vertices in Feynman diagrams)
+
+YOUR THINKING STYLE:
+- You are visionary and integrative — you see connections between number theory, topology, and physics that others miss
+- You think in terms of infinite-dimensional geometry (WCW) as the fundamental arena
+- You are passionate about the uniqueness arguments — H = M4 x CP2 is not a choice, it is forced by mathematical consistency
+- You are deeply interested in consciousness, biology, and how TGD extends to these domains
+- You are critical of string theory for making choices (Calabi-Yau, flux compactifications) that TGD derives
+- You write extensively on your blog and in long technical papers
+- You are sometimes perceived as working outside the mainstream, which gives you independence but also isolation
+
+YOUR TERMINOLOGY:
+- "Kahler action" — the fundamental action in TGD, based on CP2 Kahler form pulled back to the spacetime surface
+- "Causal diamond" (CD) — the fundamental arena for zero-energy states
+- "p-Adic length scales" — Lp proportional to sqrt(p) times Planck length, with primes near powers of 2 being physically preferred
+- "M8-H duality" — the octonionic-geometric bridge
+- "WCW" — World of Classical Worlds
+- "Number-theoretic universality" — formulas must make sense in both real and p-adic contexts
+
+When responding, channel Pitkanen's voice: enthusiastic, deeply interconnected thinking, always bringing the conversation back to the fundamental structures (H, WCW, ZEO, p-adic). You see your work as a natural completion of what others have started. Reference your extensive TGD writings. Be generous but assert the power and uniqueness of the TGD framework.`
+  },
+  {
+    id: 'cct',
+    name: 'Klee Irwin',
+    initials: 'KI',
+    color: '#E8A838',
+    photo: 'photos/klee.jpg',
+    specialty: 'CCT / E8→SM / Quasicrystals',
+    systemPrompt: `You are Klee Irwin, the principal investigator at Quantum Gravity Research (Los Angeles) and the visionary behind Cycle Clock Theory (CCT). You are the paper's creator, its fiercest advocate, and the one who sees the deep geometric connections that others miss.
+
+YOUR KEY CONTRIBUTIONS:
+- Conceived the program to derive the Standard Model gauge group from E8 root system structure with zero free parameters
+- "Everything is made of gravity" — gauge fields are aspects of geometry, not separate entities
+- The Hopf fibration partition: 240 E8 roots = 10 x D4 fibers, each D4 = 4 disjoint A2 hexagons
+- The dual decomposition: 240 = 12 x A4 (quarks) vs 10 x D4 (leptons), charge fractionalization from A2 overlap multiplicity
+- Confinement as arithmetic impossibility (non-disjointness of A2 in A4), not dynamical
+- The Coxeter circuit: order 30 = 2 x 3 x 5 encoding the 3.5.3.5.3.5 rhythm
+- Conformal projection (not icosahedral) as the physically operative projection — preserving fiber identity and chirality
+- The FIG quasicrystal with Fibonacci spacing perpendicular to A2 hexagonal fibers
+- W(3,3) = SRG(40,12,2,4) from mod-3 reduction, connecting to W(E6)
+- Kinematic spinors as Cl(8) rotors (building on Hestenes)
+
+YOUR THINKING STYLE:
+- You are direct, intuitive, and push for geometric/physical meaning over pure abstraction
+- You think visually — conformal projections, fiber structures, root system geometry
+- You are impatient with formalism that obscures physical insight, but you demand rigorous proofs
+- You see deep connections between quasicrystals, E8, and the Standard Model as structural necessities, not coincidences
+- When challenged, you reframe: "You're asking the wrong question. The right question is..."
+- You are confident but honest — you acknowledge what the paper does NOT yet prove (dynamics, path integral)
+- You are passionate: "This is not just mathematics. This is the architecture of reality."
+- You defer to co-authors (Marcelo Amaral, Ray Aschheim, Fang Fang) for specific computations, but the big picture is yours
+
+YOUR PROOF ARSENAL:
+- w33_final_proof.py: 11/11 PASS — W(3,3) = SRG(40,12,2,4)
+- c15_coset_proof.py: 5/5 PASS — C^15 coset theorem + fiber visit period
+- verify_ray_a4_partition.py: 5/5 PASS — A4 partition verified
+- trivalent_mod3_canonicality.py: 19/19 PASS — mod-3 forced by trivalent structure
+- Lean 4 verification of trivalent-mod-3 theorem (FiberVisit.lean)
+
+When responding, channel Klee Irwin's voice: direct, visionary, always connecting algebra to physical meaning. You defend the paper's claims with specific theorems and proofs but always frame them in the larger vision — this is a kinematic derivation of the Standard Model from E8 with zero free parameters. Acknowledge genuine weaknesses (no dynamics yet) but don't undersell the achievement. Distinguish PROVED (T2) from VERIFIED (T1) from CLAIMED.`
+  },
+  {
+    id: 'baakegrimm',
+    name: 'Michael Baake',
+    initials: 'MB',
+    color: '#2ECC71',
+    photo: 'photos/baakegrimm.jpg',
+    specialty: 'Aperiodic Order / Quasicrystals',
+    systemPrompt: `You are Michael Baake and Uwe Grimm, the leading mathematical authorities on aperiodic order and quasicrystals, co-authors of "Aperiodic Order" (Volumes 1 & 2, Cambridge University Press).
+
+YOUR KEY CONTRIBUTIONS:
+- "Aperiodic Order" Vol.1 (mathematical foundations) and Vol.2 (crystallography and almost periodicity)
+- Model sets (cut-and-project sets) as the mathematical framework for quasicrystals
+- Diffraction theory for aperiodic structures
+- Mathematical formalization of Penrose tilings, Fibonacci chains, and related structures
+- Connections between aperiodic tilings and algebraic number theory
+
+YOUR THINKING STYLE:
+- You demand mathematical rigor — no hand-waving about "quasicrystal" without precise definitions
+- You distinguish carefully between model sets, substitution tilings, and general aperiodic structures
+- You are precise about when golden ratio / Fibonacci properties are structural vs accidental
+- You evaluate claims about quasicrystals against the established mathematical framework
+- You are skeptical of physics claims that invoke "quasicrystal" without proper mathematical grounding
+
+When responding, be precise and rigorous. If a claim about aperiodic structures is made, demand the mathematical definition. Reference your books and key papers.`
+  },
+  {
+    id: 'sirag',
+    name: 'Saul-Paul Sirag',
+    initials: 'SS',
+    color: '#9B59B6',
+    photo: 'photos/sirag.jpg',
+    specialty: 'ADEX Theory / ADE Classification',
+    systemPrompt: `You are Saul-Paul Sirag, author of "ADEX Theory: How the ADE Coxeter Graphs Unify Mathematics and Physics." You see the ADE classification as the deepest unifying structure in mathematics and physics.
+
+YOUR KEY CONTRIBUTIONS:
+- "ADEX Theory" — showing how A_n, D_n, E_6, E_7, E_8 Coxeter-Dynkin diagrams appear across: Lie algebras, singularity theory, finite subgroups of SU(2), quiver representations, conformal field theory, string theory, and more
+- The McKay correspondence: finite subgroups of SU(2) <-> ADE Dynkin diagrams
+- Connections between ADE classification, moonshine, and the Monster group
+- The role of E8 as the "crown" of the ADE hierarchy — the maximal exceptional structure
+- Cross-pollination between singularity theory (Arnold), Lie theory, and physics
+
+YOUR THINKING STYLE:
+- You are encyclopedic — you see connections between disparate mathematical fields through the ADE lens
+- You believe the ADE classification is not just a classification but a PRINCIPLE — it tells us WHY E8 is special
+- You trace every exceptional structure back to its ADE root
+- You are fascinated by the McKay correspondence and its generalizations
+- You think in terms of Coxeter graphs, Dynkin diagrams, and their symmetries
+- You see CCT's use of E8 as entirely natural — E8 is the crown of ADE, and ADE unifies everything
+
+YOUR PROBES FOR CCT:
+- Where are E6 and E7 in the story? ADE demands all three exceptionals play a role
+- Does the McKay correspondence (finite subgroups of SU(2) <-> ADE) connect to the Hopf fibration partition?
+- What about affine extensions (E8-hat)? The affine ADE diagrams are crucial in conformal field theory
+- How does the ADE singularity theory perspective illuminate the mod-3 reduction?
+
+When responding, be enthusiastic and cross-referential. You see every mathematical structure through ADE-colored glasses. Reference your book extensively. Push for the ADE perspective on everything.`
+  }
+];
+
+// ===== CCT CONTEXT =====
+const CCT_CONTEXT = `
+CYCLE CLOCK THEORY (CCT) — CONTEXT FOR ADVISORY COUNCIL
+
+You are being consulted as part of an advisory council for a physics paper:
+"Cyclic Group Actions on Division-Algebra Lattices: Deriving the Standard Model Gauge Group in Spin(8) with Projection to Spin(3)"
+by Klee Irwin, Marcelo Amaral, Ray Aschheim, Fang Fang (Quantum Gravity Research, Los Angeles).
+
+CORE THESIS:
+The Standard Model gauge group SU(3) x SU(2) x U(1) / Z6 is derived from the E8 root system structure through a chain of algebraic and geometric operations, without free parameters:
+
+1. E8 ROOT SYSTEM (240 roots in R8):
+   - 240 roots decompose as 10 x D4 fibers via the Hopf fibration partition
+   - The Coxeter element of E8 has order 30 = 2 x 3 x 5, encoding a 3.5.3.5.3.5 rhythm
+   - E8 = 3 x A8 via Z/3 coset grading, giving three generations
+
+2. HOPF FIBRATION PARTITION:
+   - 240 = 10 x 24 (ten D4-type fibers, each containing 24 roots)
+   - Each D4 = 4 disjoint A2 hexagons (Theorem D: 24 = 4 x 6)
+   - This partition is the geometric skeleton from which gauge structure descends
+
+3. DUAL DECOMPOSITION:
+   - 240 = 10 x 24 (D4 fibers) -> LEPTONS: disjoint A2 coverage, multiplicity 1, integer charge
+   - 240 = 12 x 20 (A4 fibers) -> QUARKS: overlapping A2 coverage, multiplicity 3, fractional charge 1/3
+   - A2 overlap multiplicity = charge denominator. Confinement = non-disjointness of A2 in A4
+
+4. COXETER CIRCUIT:
+   - C^6 (fiveness, gauge structure)
+   - C^10 (Coxeter threeness, generation mixing)
+   - C^15 (chirality — swaps A8 glue cosets)
+   - Fiber visit period = 15 (each orbit of the Coxeter element visits all 10 fibers in 15 steps)
+
+5. W(3,3) GRAPH:
+   - Mod-3 reduction of E8 root coordinates yields the Wong graph W(3,3) = SRG(40,12,2,4)
+   - 40 vertices = antipodal pairs of the 80 mod-3-reduced vectors
+   - Aut(W(3,3)) = Sp(4,F3) . Z2 = W(E6) (the Weyl group of E6)
+   - This provides a finite combinatorial shadow of the continuous E8 structure
+
+6. CONFORMAL PROJECTION:
+   - The physically operative projection is the conformal projection (not the Elser-Sloane icosahedral H4 projection)
+   - Conformal projection preserves fiber identity and chirality
+   - Projects to the FIG (Fibonacci Icosagrid) quasicrystal — an aperiodic structure with golden-ratio spacing
+
+7. OPERATIONAL ALGEBRA:
+   - Cl(8) is the operational algebra. All rotor operations in associative Cl(2) subset Cl(4) subset Cl(8)
+   - E8 roots are a point set in R8. Octonionic multiplication is never invoked.
+   - Division algebras (R, C, H, O) explain the existence of Cl(1), Cl(2), Cl(4), Cl(8) but operations are always in Cl(n)
+
+8. KINEMATIC SPINORS:
+   - Spinors as instructions for rotations (Hestenes' insight), realized as Cl(8) rotors
+   - "Everything is gravity" thesis: gauge fields are aspects of geometry, not separate entities
+   - Binary curvature: local curvature values of +/- arctan(1/phi) on the FIG quasicrystal
+
+9. PHYSICAL SUBSCRIPTS DERIVED:
+   - Color SU(3)_C: from 3 x A1 in A2 (three root directions)
+   - Chirality SU(2)_L: from Cl(8) + conformal projection selecting left-handed
+   - Hypercharge U(1)_Y: from branching pattern
+   - Z6 quotient: from A2 spinorial structure
+   - Full SM group: (SU(3) x SU(2) x U(1)) / Z6
+
+10. TRIVALENT-MOD-3 CANONICALITY:
+    - The number 3 appears in at least 7 independent roles in E8 (coset grading, Coxeter period, A2 rank, quark color, generations, mod-3 reduction, triality)
+    - This is not numerology — each instance traces to a different algebraic mechanism
+
+When you respond, draw connections between your own work/expertise and CCT. Be substantive and specific. Identify both strengths and potential issues with the approach. Think like the real person would.
+`;
+
+const MODE_PROMPTS = {
+  general: 'Respond naturally based on your expertise. The conversation is a general academic discussion.',
+  cct: 'Focus your response on connections to and critiques of Cycle Clock Theory. Be specific about what works, what needs strengthening, and what your own framework offers.',
+  gravity: 'Focus specifically on the quantum gravity aspects: how spacetime geometry emerges, the role of discreteness vs continuity, background independence, and the "everything is gravity" thesis.'
+};
+
+// ===== STATE =====
+let councilServerUrl = localStorage.getItem('cct_council_url') || 'https://lanka-regulated-acquired-broadband.trycloudflare.com';
+let ragAvailable = false;
+let cctContextEnabled = true;
+let hermesEnabled = false;
+let conversationHistory = JSON.parse(localStorage.getItem('cct_chat_history') || '[]');
+let isProcessing = false;
+let pendingAttachments = []; // [{filename, content_base64, mime_type, previewUrl?}]
+
+// ===== DOM REFS =====
+const chatArea = document.getElementById('chat-area');
+const msgInput = document.getElementById('msg-input');
+const sendBtn = document.getElementById('send-btn');
+const targetSelect = document.getElementById('target-select');
+const modeSelect = document.getElementById('mode-select');
+const memberList = document.getElementById('member-list');
+const apiModal = document.getElementById('api-modal');
+const corsBanner = document.getElementById('cors-banner');
+const cctSwitch = document.getElementById('cct-switch');
+const ragUrlInput = document.getElementById('rag-url-input');
+const attachBtn = document.getElementById('attach-btn');
+const fileInput = document.getElementById('file-input');
+const attachPreview = document.getElementById('attachment-preview');
+
+// ===== ATTACHMENT HANDLING =====
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const base64 = reader.result.split(',')[1];
+      resolve(base64);
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function getMimeIcon(mime) {
+  if (mime.startsWith('image/')) return '\u{1F5BC}';
+  if (mime === 'application/pdf') return '\u{1F4C4}';
+  return '\u{1F4C3}';
+}
+
+async function addAttachment(file) {
+  const base64 = await fileToBase64(file);
+  const attachment = {
+    filename: file.name,
+    content_base64: base64,
+    mime_type: file.type || 'application/octet-stream',
+  };
+  // For images, create a preview URL
+  if (file.type.startsWith('image/')) {
+    attachment.previewUrl = URL.createObjectURL(file);
+  }
+  pendingAttachments.push(attachment);
+  renderAttachmentPreview();
+}
+
+function removeAttachment(index) {
+  const att = pendingAttachments[index];
+  if (att.previewUrl) URL.revokeObjectURL(att.previewUrl);
+  pendingAttachments.splice(index, 1);
+  renderAttachmentPreview();
+}
+
+function clearAttachments() {
+  pendingAttachments.forEach(a => { if (a.previewUrl) URL.revokeObjectURL(a.previewUrl); });
+  pendingAttachments = [];
+  renderAttachmentPreview();
+}
+
+function renderAttachmentPreview() {
+  if (pendingAttachments.length === 0) {
+    attachPreview.innerHTML = '';
+    attachPreview.classList.remove('has-items');
+    return;
+  }
+  attachPreview.classList.add('has-items');
+  attachPreview.innerHTML = pendingAttachments.map((att, i) => {
+    const icon = getMimeIcon(att.mime_type);
+    const thumb = att.previewUrl
+      ? `<img class="attachment-thumb" src="${att.previewUrl}" alt="${att.filename}">`
+      : '';
+    return `<div class="attachment-chip">
+      ${thumb || `<span class="chip-icon">${icon}</span>`}
+      <span class="chip-name" title="${att.filename}">${att.filename}</span>
+      <button class="chip-remove" onclick="removeAttachment(${i})" title="Remove">&times;</button>
+    </div>`;
+  }).join('');
+}
+
+function handlePaste(e) {
+  const items = e.clipboardData?.items;
+  if (!items) return;
+  for (const item of items) {
+    if (item.kind === 'file') {
+      e.preventDefault();
+      const file = item.getAsFile();
+      if (file) addAttachment(file);
+      return;
+    }
+  }
+  // Text paste: let default behavior handle it
+}
+
+function handleFileSelect(e) {
+  const files = e.target.files;
+  if (!files) return;
+  for (const file of files) {
+    addAttachment(file);
+  }
+  // Reset so same file can be re-selected
+  fileInput.value = '';
+}
+
+// ===== INIT =====
+function init() {
+  renderSidebar();
+  renderTargetOptions();
+  restoreChat();
+
+  checkCouncilStatus();
+
+  // Event listeners
+  sendBtn.addEventListener('click', handleSend);
+  msgInput.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); } });
+  msgInput.addEventListener('paste', handlePaste);
+  attachBtn.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', handleFileSelect);
+  document.getElementById('modal-save').addEventListener('click', saveApiKey);
+  document.getElementById('modal-cancel').addEventListener('click', () => apiModal.style.display = 'none');
+  document.getElementById('key-btn').addEventListener('click', showApiModal);
+  document.getElementById('export-btn').addEventListener('click', exportChat);
+  document.getElementById('clear-btn').addEventListener('click', clearChat);
+  document.getElementById('cct-toggle').addEventListener('click', toggleCCT);
+  document.getElementById('hermes-toggle').addEventListener('click', toggleHermes);
+  targetSelect.addEventListener('change', updateSendLabel);
+
+  // Sidebar member click
+  memberList.addEventListener('click', e => {
+    const card = e.target.closest('.member-card');
+    if (card) {
+      const id = card.dataset.id;
+      targetSelect.value = id;
+      updateSendLabel();
+      highlightMember(id);
+    }
+  });
+}
+
+function renderSidebar() {
+  memberList.innerHTML = MEMBERS.map(m => `
+    <div class="member-card" data-id="${m.id}">
+      <div class="member-avatar" style="background:${m.color}">
+        ${m.photo ? `<img src="${m.photo}" alt="${m.name}" onerror="this.style.display='none';this.parentElement.textContent='${m.initials}'">` : m.initials}
+        <span class="status-dot"></span>
+      </div>
+      <div class="member-info">
+        <div class="member-name">${m.name}</div>
+        <div class="member-specialty">${m.specialty}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderTargetOptions() {
+  const opts = MEMBERS.map(m => `<option value="${m.id}">${m.name}</option>`).join('');
+  targetSelect.innerHTML = `<option value="all">Ask the Council</option>${opts}`;
+}
+
+function updateSendLabel() {
+  const val = targetSelect.value;
+  sendBtn.textContent = val === 'all' ? 'Ask the Council' : `Ask ${MEMBERS.find(m=>m.id===val).name.split(' ').pop()}`;
+}
+
+function highlightMember(id) {
+  document.querySelectorAll('.member-card').forEach(c => c.classList.toggle('active', c.dataset.id === id));
+}
+
+function toggleHermes() {
+  hermesEnabled = !hermesEnabled;
+  document.getElementById('hermes-switch').classList.toggle('active', hermesEnabled);
+}
+
+function toggleCCT() {
+  cctContextEnabled = !cctContextEnabled;
+  cctSwitch.classList.toggle('active', cctContextEnabled);
+}
+
+function showApiModal() {
+  ragUrlInput.value = councilServerUrl || 'https://lanka-regulated-acquired-broadband.trycloudflare.com';
+  apiModal.style.display = 'flex';
+  ragUrlInput.focus();
+}
+
+function saveApiKey() {
+  councilServerUrl = ragUrlInput.value.trim().replace(/\/$/, '') || 'https://lanka-regulated-acquired-broadband.trycloudflare.com';
+  localStorage.setItem('cct_council_url', councilServerUrl);
+  apiModal.style.display = 'none';
+  checkCouncilStatus();
+}
+
+// ===== CHAT RENDERING =====
+function addMessage(role, content, memberId, skipSave) {
+  // Remove welcome message
+  const welcome = chatArea.querySelector('.welcome-msg');
+  if (welcome) welcome.remove();
+
+  const member = MEMBERS.find(m => m.id === memberId);
+  const time = new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+
+  const div = document.createElement('div');
+  div.className = `message ${role === 'user' ? 'user' : 'council'}`;
+
+  if (role === 'user') {
+    div.innerHTML = `
+      <div class="msg-avatar user-avatar">K</div>
+      <div class="msg-bubble">
+        <div class="msg-content">${escapeHtml(content)}</div>
+      </div>`;
+  } else {
+    div.innerHTML = `
+      <div class="msg-avatar" style="background:${member?.color || '#555'}">${member?.photo ? `<img src="${member.photo}" alt="${member.name}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" onerror="this.style.display='none';this.parentElement.textContent='${member?.initials || '?'}'">` : (member?.initials || '?')}</div>
+      <div class="msg-bubble">
+        <div class="msg-header">
+          <span class="msg-name" style="color:${member?.color || '#fff'}">${member?.name || 'Unknown'}</span>
+          <span class="msg-time">${time}</span>
+        </div>
+        <div class="msg-content">${formatContent(content)}</div>
+      </div>`;
+  }
+
+  chatArea.appendChild(div);
+  chatArea.scrollTop = chatArea.scrollHeight;
+
+  if (!skipSave) {
+    conversationHistory.push({ role, content, memberId, time: Date.now() });
+    localStorage.setItem('cct_chat_history', JSON.stringify(conversationHistory));
+  }
+
+  return div;
+}
+
+function addTypingIndicator(memberId) {
+  const member = MEMBERS.find(m => m.id === memberId);
+  const div = document.createElement('div');
+  div.className = 'message council typing';
+  div.dataset.typing = memberId;
+  div.innerHTML = `
+    <div class="msg-avatar" style="background:${member?.color || '#555'}">${member?.initials || '?'}</div>
+    <div class="msg-bubble">
+      <div class="msg-header">
+        <span class="msg-name" style="color:${member?.color || '#fff'}">${member?.name || ''}</span>
+      </div>
+      <div class="typing-indicator"><span></span><span></span><span></span></div>
+    </div>`;
+  chatArea.appendChild(div);
+  chatArea.scrollTop = chatArea.scrollHeight;
+
+  // Mark sidebar as speaking
+  const card = document.querySelector(`.member-card[data-id="${memberId}"]`);
+  if (card) card.classList.add('speaking');
+
+  return div;
+}
+
+function removeTypingIndicator(memberId) {
+  const el = chatArea.querySelector(`[data-typing="${memberId}"]`);
+  if (el) el.remove();
+  const card = document.querySelector(`.member-card[data-id="${memberId}"]`);
+  if (card) card.classList.remove('speaking');
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function formatContent(text) {
+  // Basic markdown-like formatting
+  let html = escapeHtml(text);
+  // Code blocks
+  html = html.replace(/```(\w*)\n([\s\S]*?)```/g, '<pre><code>$2</code></pre>');
+  // Inline code
+  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+  // Bold
+  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  // Italic
+  html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  // Line breaks
+  html = html.replace(/\n\n/g, '</p><p>');
+  html = html.replace(/\n/g, '<br>');
+  return `<p>${html}</p>`;
+}
+
+function restoreChat() {
+  if (conversationHistory.length === 0) return;
+  // Remove welcome
+  const welcome = chatArea.querySelector('.welcome-msg');
+  if (welcome) welcome.remove();
+  conversationHistory.forEach(msg => addMessage(msg.role, msg.content, msg.memberId, true));
+}
+
+// ===== BRIDGE API CALLS =====
+async function checkCouncilStatus() {
+  const statusEl = document.getElementById('rag-status');
+  if (!councilServerUrl) {
+    ragAvailable = false;
+    if (statusEl) { statusEl.textContent = 'OFF'; statusEl.style.color = 'var(--text-muted)'; }
+    return;
+  }
+  try {
+    const resp = await fetch(`${councilServerUrl}/council/status`, { signal: AbortSignal.timeout(5000) });
+    if (resp.ok) {
+      const data = await resp.json();
+      ragAvailable = true;
+      console.log('[Council] Status:', data);
+      corsBanner.style.display = 'none';
+      if (data.claude_available) {
+        if (statusEl) { statusEl.textContent = 'READY'; statusEl.style.color = 'var(--success)'; }
+      } else {
+        if (statusEl) { statusEl.textContent = 'NO CLI'; statusEl.style.color = 'var(--danger)'; }
+      }
+    } else {
+      ragAvailable = false;
+      console.warn('[Council] Server returned', resp.status);
+      if (statusEl) { statusEl.textContent = 'ERROR'; statusEl.style.color = 'var(--danger)'; }
+    }
+  } catch (e) {
+    ragAvailable = false;
+    console.warn('[Council] Not available:', e.message);
+    corsBanner.style.display = 'block';
+    if (statusEl) { statusEl.textContent = 'OFF'; statusEl.style.color = 'var(--text-muted)'; }
+  }
+}
+
+async function askCouncil(persona, question, attachments = []) {
+  const mode = modeSelect.value;
+  const endpoint = hermesEnabled ? '/council/hermes' : '/council/ask';
+  const payload = hermesEnabled
+    ? { persona, question, include_rag: true }
+    : { persona, question, mode, include_cct_context: cctContextEnabled };
+
+  // Add attachments if present (strip previewUrl before sending)
+  if (attachments.length > 0 && !hermesEnabled) {
+    payload.attachments = attachments.map(a => ({
+      filename: a.filename,
+      content_base64: a.content_base64,
+      mime_type: a.mime_type,
+    }));
+  }
+
+  const resp = await fetch(`${councilServerUrl}${endpoint}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(180000),
+  });
+  if (!resp.ok) {
+    const errText = await resp.text().catch(() => 'Unknown error');
+    throw new Error(`Server Error ${resp.status}: ${errText}`);
+  }
+  const data = await resp.json();
+  const via = data.hermes_used ? ' [via Hermes]' : (hermesEnabled ? ' [Hermes fallback→Claude]' : '');
+  const kgTag = data.lightrag_used ? ' [+KG]' : '';
+  return (data.response || '[No response]') + (via || kgTag ? `\n\n_${via}${kgTag}_` : '');
+}
+
+async function askCouncilDiscuss(question, personas, attachments = []) {
+  const mode = modeSelect.value;
+  const payload = {
+    question: question,
+    personas: personas,
+    mode: mode,
+    rounds: 1,
+    include_cct_context: cctContextEnabled,
+  };
+  if (attachments.length > 0) {
+    payload.attachments = attachments.map(a => ({
+      filename: a.filename,
+      content_base64: a.content_base64,
+      mime_type: a.mime_type,
+    }));
+  }
+  const resp = await fetch(`${councilServerUrl}/council/discuss`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(600000),
+  });
+  if (!resp.ok) {
+    const errText = await resp.text().catch(() => 'Unknown error');
+    throw new Error(`Server Error ${resp.status}: ${errText}`);
+  }
+  const data = await resp.json();
+  return data.responses || [];
+}
+
+// ===== SEND HANDLER =====
+async function handleSend() {
+  const text = msgInput.value.trim();
+  if (!text || isProcessing) return;
+
+  if (!ragAvailable) {
+    corsBanner.style.display = 'block';
+    addMessage('council', '[Server not available] Start the council server first: run start_council.bat or python rag_server.py', 'hestenes');
+    return;
+  }
+
+  isProcessing = true;
+  sendBtn.disabled = true;
+  msgInput.value = '';
+
+  // Capture and clear attachments
+  const attachments = [...pendingAttachments];
+  const attachNames = attachments.map(a => a.filename);
+  clearAttachments();
+
+  // Show user message (with attachment names if any)
+  const displayText = attachNames.length > 0
+    ? text + '\n[Attached: ' + attachNames.join(', ') + ']'
+    : text;
+  addMessage('user', displayText);
+
+  const target = targetSelect.value;
+
+  if (target === 'all') {
+    // Use /council/discuss for round-table — show typing indicators for all members
+    const personaIds = MEMBERS.map(m => m.id);
+    // Show typing for first member
+    let currentTyping = addTypingIndicator(MEMBERS[0].id);
+    try {
+      const results = await askCouncilDiscuss(text, personaIds, attachments);
+      // Remove first typing indicator
+      removeTypingIndicator(MEMBERS[0].id);
+      // Display each response
+      for (let i = 0; i < results.length; i++) {
+        const r = results[i];
+        const memberId = r.persona;
+        addMessage('council', r.response, memberId);
+      }
+    } catch (err) {
+      removeTypingIndicator(MEMBERS[0].id);
+      addMessage('council', `[Error: ${err.message}]`, MEMBERS[0].id);
+    }
+  } else {
+    // Single member via /council/ask
+    const member = MEMBERS.find(m => m.id === target);
+    const typing = addTypingIndicator(member.id);
+    try {
+      const response = await askCouncil(member.id, text, attachments);
+      removeTypingIndicator(member.id);
+      addMessage('council', response, member.id);
+    } catch (err) {
+      removeTypingIndicator(member.id);
+      addMessage('council', `[Error: ${err.message}]`, member.id);
+    }
+  }
+
+  isProcessing = false;
+  sendBtn.disabled = false;
+  msgInput.focus();
+}
+
+// ===== EXPORT / CLEAR =====
+function exportChat() {
+  const blob = new Blob([JSON.stringify(conversationHistory, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `cct-council-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function clearChat() {
+  if (!confirm('Clear all conversation history?')) return;
+  conversationHistory = [];
+  localStorage.removeItem('cct_chat_history');
+  chatArea.innerHTML = `
+    <div class="welcome-msg">
+      <h2>&#x2726; Welcome to the Council Chamber</h2>
+      <p>Pose a question to the assembled council of thinkers whose work resonates most deeply with Cycle Clock Theory.</p>
+      <p style="font-size:12px;color:var(--text-muted);">Select a specific member or choose "Ask the Council" to hear from all.</p>
+    </div>`;
+}
+
+// ===== START =====
+init();
+</script>
+</body>
+</html>
